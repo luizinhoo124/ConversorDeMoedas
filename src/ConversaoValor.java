@@ -23,26 +23,26 @@ public class ConversaoValor {
     String resultadoConversao;
     String valorConversao;
 
-    public String realizaConversao(String moedaOriginal, String moedaConversao,double valor){
-        String endereco = "https://v6.exchangerate-api.com/v6/b33ecca57930996a7ab0b6f3/pair/"+moedaOriginal+"/"+moedaConversao+"/"+valor;
-        try{
+    public String realizaConversao(String moedaOriginal, String moedaConversao, double valor) {
+        String endereco = "https://v6.exchangerate-api.com/v6/b33ecca57930996a7ab0b6f3/pair/" + moedaOriginal + "/" + moedaConversao + "/" + valor;
+        try {
 
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(endereco))
-                .build();
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(endereco))
+                    .build();
 
-        response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        resultadoElement = JsonParser.parseString(response.body());
-        resultadoObjeto = resultadoElement.getAsJsonObject();
-
-        if(resultadoObjeto.isJsonObject()){
+            response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            resultadoElement = JsonParser.parseString(response.body());
             resultadoObjeto = resultadoElement.getAsJsonObject();
-            valorConversao = resultadoObjeto.get("conversion_result").getAsString();
-            resultadoConversao = "Valor "+valor+"["+moedaOriginal+"] corresponde ao valor final de =>> "+valorConversao+" ["+moedaConversao+"]";
-        }else{
-            System.out.println("Erro ao criar o objeto");
-        }
-        return resultadoConversao;
+
+            if (resultadoObjeto.isJsonObject()) {
+                resultadoObjeto = resultadoElement.getAsJsonObject();
+                valorConversao = resultadoObjeto.get("conversion_result").getAsString();
+                resultadoConversao = "Valor " + valor + "[" + moedaOriginal + "] corresponde ao valor final de =>> " + valorConversao + " [" + moedaConversao + "]";
+            } else {
+                System.out.println("Erro ao criar o objeto");
+            }
+            return resultadoConversao;
         } catch (Exception e) {
             System.out.println("Houve erro no acesso a API");
             System.out.println(e.toString());
